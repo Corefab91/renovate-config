@@ -17,6 +17,11 @@
 			"matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
 			"groupName": "Abhängigkeiten ohne Major",
 			"automerge": true
+		},
+		{
+			"description": "Einen Override setzt jemand mit Absicht, und hebt Renovate ihn, verliert das Lockfile von npm sein Paket (mimir #136, 09.12.2026).",
+			"matchDepTypes": ["overrides"],
+			"enabled": false
 		}
 	],
 	"vulnerabilityAlerts": {
