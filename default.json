@@ -22,6 +22,25 @@
 			"description": "Einen Override setzt jemand mit Absicht, und hebt Renovate ihn, verliert das Lockfile von npm sein Paket (mimir #136, 09.12.2026).",
 			"matchDepTypes": ["overrides"],
 			"enabled": false
+		},
+		{
+			"description": "Ein Major von TypeScript erst, wenn typescript-eslint und svelte-check ihn tragen.",
+			"matchPackageNames": ["typescript"],
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "Die Typen von Node folgen dem Major von Node, auf dem das Repo läuft: sie hebt, wer Node hebt.",
+			"matchPackageNames": ["@types/node"],
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "Das Image von Postgres in Tests und Compose muss zum Postgres auf Asgard passen, das Corefab91/platform aus nixpkgs nimmt: einen Major hebt der Umzug dort, nicht ein Repo allein.",
+			"matchDatasources": ["docker"],
+			"matchPackageNames": ["postgres"],
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true
 		}
 	],
 	"vulnerabilityAlerts": {
