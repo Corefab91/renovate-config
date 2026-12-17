@@ -5,8 +5,6 @@
 		"Ohne Branch Protection auf dem Free-Plan prüft Renovate selbst, dass jeder Check grün ist, und merged dann (platformAutomerge aus)."
 	],
 	"extends": ["config:recommended"],
-	"timezone": "Europe/Zurich",
-	"schedule": ["before 7am on monday"],
 	"minimumReleaseAge": "7 days",
 	"internalChecksFilter": "strict",
 	"platformAutomerge": false,
