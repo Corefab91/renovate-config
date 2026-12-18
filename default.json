@@ -17,8 +17,8 @@
 			"automerge": true
 		},
 		{
-			"description": "Einen Override setzt jemand mit Absicht, und hebt Renovate ihn, verliert das Lockfile von npm sein Paket (mimir #136, 09.12.2026).",
-			"matchDepTypes": ["overrides"],
+			"description": "Einen Override setzt jemand mit Absicht, ob im package.json für npm oder in pnpm-workspace.yaml für pnpm; und hebt Renovate einen von npm, verliert dessen Lockfile sein Paket (mimir #136, 09.12.2026).",
+			"matchDepTypes": ["overrides", "pnpm-workspace.overrides"],
 			"enabled": false
 		},
 		{
