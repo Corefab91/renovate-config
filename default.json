@@ -17,6 +17,14 @@
 			"automerge": true
 		},
 		{
+			"description": "prisma kommt in 7.x ohne Provenance (prisma/orm#30850), und trustPolicy von pnpm lässt eine Version erst durch, wenn sie im Repo in trustPolicyExclude steht: bis dahin steht dieser Pull Request rot, ohne die übrigen Updates aufzuhalten. CLI und Client wollen dieselbe Version.",
+			"matchPackageNames": ["prisma", "/^@prisma\\//"],
+			"groupName": "Prisma",
+			"prBodyNotes": [
+				"Steht `renovate/artifacts` rot mit «trust downgrade» für `prisma`: 7.x kommt ohne Provenance ([prisma/orm#30850](https://github.com/prisma/orm/issues/30850)), ihre Schwester `@prisma/client` aus demselben Lauf mit. Stimmt beides, kommt die neue Version als `prisma@<version>` in `trustPolicyExclude` auf dem Default Branch, neben die Version, die das Lockfile dort hält (ohne sie bräche dort jede Installation; ältere gehen), und Renovate baut diesen Pull Request danach neu:\n\n1. `curl -s 'https://registry.npmjs.org/-/npm/v1/attestations/@prisma%2fclient@<version>' | jq -r '.attestations[] | select(.predicateType == \"https://slsa.dev/provenance/v1\") | .bundle.dsseEnvelope.payload | @base64d | fromjson | .predicate | (.buildDefinition.externalParameters.workflow | \"\\(.repository) \\(.path)\"), (.runDetails.metadata.invocationId | capture(\"runs/(?<lauf>[0-9]+)\").lauf)'` nennt `https://github.com/prisma/orm`, `.github/workflows/publish.yml` und die Nummer eines Laufs.\n2. Dieser Lauf, der auch `prisma` veröffentlicht, endete mit Erfolg: `gh run view <nummer> -R prisma/orm --json conclusion`.\n\nStimmt eines nicht, bleibt die Version draussen: so sähe ein Release mit gestohlenem Token aus."
+			]
+		},
+		{
 			"description": "Einen Override setzt jemand mit Absicht, ob im package.json für npm oder in pnpm-workspace.yaml für pnpm; und hebt Renovate einen von npm, verliert dessen Lockfile sein Paket (mimir #136, 09.12.2026).",
 			"matchDepTypes": ["overrides", "pnpm-workspace.overrides"],
 			"enabled": false
